@@ -1,0 +1,33 @@
+# Visual Studio и локальные настройки разработчика
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.DotSettings.user
+.idea/
+
+# Сборка и публикация .NET
+[Bb]in/
+[Oo]bj/
+[Pp]ublish/
+artifacts/
+*.pubxml.user
+
+# Журнал учеников и экспорт из тренажёра
+[Rr]esults/
+[Hh]istory*.xlsx
+[Tt]est.xlsx
+~$*.xlsx
+
+# Отчёты тестов и диагностика
+TestResults/
+*.coverage
+*.coveragexml
+*.log
+
+# Служебные файлы macOS и Windows
+.DS_Store
+Thumbs.db
+Desktop.ini
