@@ -1,0 +1,50 @@
+@page "/result.html"
+@model ResultModel
+@{
+    var work = Model.Work;
+    ViewData["Title"] = "Результат";
+    ViewData["Subtitle"] = $"{work.Student.Name}, {work.Student.Class} · Место {work.Student.Pc}";
+}
+<section class="card">
+    <h1>Работа проверена</h1>
+    <div><strong class="score">@work.Score</strong> из 17 заданий верно</div>
+    <p>Время работы — @(work.Seconds / 60) мин @(work.Seconds % 60) с. Ошибок и пропусков — @(17-work.Score).</p>
+    <div class="row">
+        @for (int i = 0; i < 17; i++)
+        {
+            <b class="chip @(work.Correct[i] ? "ok" : "bad")">@(i+1)</b>
+        }
+    </div>
+</section>
+<div class="row controls">
+    <h2>Разбор ответов</h2>
+    <div class="row">
+        <a class="button @(Model.Errors ? "outline" : "")" href="/result.html">Все задания</a>
+        <a class="button @(Model.Errors ? "" : "outline")" href="/result.html?errors=true">Только ошибки (@(17-work.Score))</a>
+    </div>
+</div>
+<div class="table">
+    <table>
+        <thead><tr><th>№</th><th>Задание</th><th>Ваш ответ</th><th>Верный ответ</th><th>Итог</th></tr></thead>
+        <tbody>
+        @for (int i = 0; i < 17; i++)
+        {
+            if (Model.Errors && work.Correct[i]) continue;
+            var q = work.Questions[i];
+            <tr>
+                <td>@(i+1)</td>
+                <td><details><summary>@q.Topic</summary>
+                    <p class="prompt">@q.Material</p>
+                    @if (q.Image != null) { <a target="_blank" href="/img/@(q.Image).png">Открыть изображение</a> }
+                    <p class="prompt">@q.Text</p>
+                </details></td>
+                <td>@(work.Answers[i] == "" ? "Нет ответа" : work.Answers[i])</td>
+                <td>@string.Join(" / ", q.Answers)</td>
+                <td class="@(work.Correct[i] ? "ok" : "bad")">@(work.Correct[i] ? "1 балл" : "0 баллов")</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+    @if (Model.Errors && work.Score == 17) { <p>Ошибок нет.</p> }
+</div>
+<div class="row controls"><a class="button" href="/">Решить новый вариант</a><small>Результат уже передан учителю</small></div>

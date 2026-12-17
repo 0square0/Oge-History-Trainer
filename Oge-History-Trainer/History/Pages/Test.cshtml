@@ -1,0 +1,52 @@
+@page "/test.html"
+@model TestModel
+@{
+    var work = Model.Work;
+    int n = Model.Number;
+    var question = work.Questions[n - 1];
+    ViewData["Title"] = $"Задание {n}";
+    ViewData["Subtitle"] = $"{work.Student.Name}, {work.Student.Class}";
+}
+@section Actions {
+    <div class="row">
+        <span>Отвечено <b>@work.Filled из 17</b></span>
+        <span title="Обновляется при переходе или сохранении">Время при загрузке <b>@(work.Seconds / 60):@((work.Seconds % 60).ToString("00"))</b></span>
+    </div>
+}
+<form method="post" autocomplete="off" class="exam">
+    <input type="hidden" name="current" value="@n" />
+    <input type="hidden" name="ticket" value="@Model.Ticket" />
+    <button hidden name="target" value="@Math.Min(17, n + 1)">Далее</button>
+    <aside class="card">
+        <h2>Задания</h2>
+        <nav>
+            @for (int i = 1; i <= 17; i++)
+            {
+                string state = i == n ? "current" : work.Answers[i - 1] == "" ? "" : "filled";
+                <button class="@state" name="target" value="@i">@i</button>
+            }
+        </nav>
+        <p><small>Синий — текущее задание. Зелёный — ответ сохранён.</small></p>
+        <button class="outline" name="target" value="18">Завершить и проверить</button>
+    </aside>
+    <section class="card">
+        <div class="row"><h2>Задание @n</h2><small>Краткий ответ</small></div>
+        @if (question.Material != null) { <p class="material">@question.Material</p> }
+        @if (question.Image != null)
+        {
+            <a href="/img/@(question.Image).png" target="_blank" rel="noopener">
+                <img src="/img/@(question.Image).png" alt="Материал к заданию @n" />
+                Увеличить в новой вкладке ↗
+            </a>
+        }
+        <p class="prompt">@question.Text</p>
+        @if (Model.Error != null) { <p class="bad">@Model.Error</p> }
+        <label>Ответ<input class="cells" name="answer" value="@work.Answers[n-1]" maxlength="64" spellcheck="false" /></label>
+        <small>До 32 символов. Сохраните ответ перед обновлением страницы.</small>
+        <div class="row controls">
+            @if (n > 1) { <button class="outline" name="target" value="@(n-1)">Предыдущее</button> }
+            <button class="outline" name="target" value="@n">Сохранить</button>
+            <button name="target" value="@(n+1)">@(n == 17 ? "Перейти к сдаче" : "Следующее задание →")</button>
+        </div>
+    </section>
+</form>

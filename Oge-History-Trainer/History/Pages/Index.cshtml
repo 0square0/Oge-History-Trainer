@@ -1,0 +1,37 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Начало работы";
+    ViewData["Subtitle"] = "Часть 1, задания 1–17";
+}
+@section Actions {
+    @if (Classroom.Teacher(HttpContext)) { <a href="/teacher.html" target="_blank">Кабинет учителя</a> }
+}
+<div class="intro">
+    <section>
+        <h1>Получите свой вариант</h1>
+        <p>Введите фамилию, имя и класс. В вашем варианте 17 заданий первой части ОГЭ по истории.</p>
+        @if (Model.Error != null) { <p class="bad">@Model.Error</p> }
+        @if (Model.Started) {
+            <a class="button" href="/test.html">Продолжить работу →</a>
+        } else {
+            <form method="post" class="fields">
+                <label>Фамилия и имя<input name="name" maxlength="80" autocomplete="off" placeholder="Иванов Максим" required /></label>
+                <label>Класс<select name="grade"><option>9А</option><option>9Б</option><option>9В</option></select></label>
+                <button>Получить вариант</button>
+                <small>У каждого ученика свой набор заданий</small>
+            </form>
+        }
+    </section>
+    <section class="card">
+        <h2>Как записывать ответ</h2>
+        <p>По одному символу в клетке, без пробелов, запятых и точек.</p>
+        @foreach (var example in new[] { ("Одна цифра", "2"), ("Последовательность цифр", "231"), ("Слово или термин", "СУДЕБНИК") })
+        {
+            <small>@example.Item1</small>
+            <div class="sample">@foreach (char c in example.Item2.PadRight(12)) { <b>@c</b> }</div>
+        }
+        <p>Переходите по номерам заданий. Ответ сохранится при переходе или по кнопке «Сохранить».</p>
+        <p>После сдачи вы увидите баллы и правильные ответы.</p>
+    </section>
+</div>

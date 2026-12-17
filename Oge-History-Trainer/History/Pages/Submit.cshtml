@@ -1,0 +1,22 @@
+@page
+@model SubmitModel
+@{ ViewData["Title"] = "Подтверждение сдачи"; }
+<section class="card narrow">
+    <h1>Сдать работу?</h1>
+    <p>Сохранено ответов — @Model.Work.Filled из 17. После сдачи исправить их нельзя.</p>
+    @if (Model.Work.Filled < 17)
+    {
+        <p>Вернуться к пропущенным заданиям</p>
+        <div class="row">
+            @for (int i = 0; i < 17; i++)
+            {
+                if (Model.Work.Answers[i] == "") { <a href="/test.html?number=@(i+1)">№ @(i+1)</a> }
+            }
+        </div>
+    }
+    <form method="post" class="row controls">
+        <input type="hidden" name="ticket" value="@Model.Ticket" />
+        <a class="button outline" href="/test.html?number=@Model.Number">Вернуться</a>
+        <button>Сдать работу</button>
+    </form>
+</section>
