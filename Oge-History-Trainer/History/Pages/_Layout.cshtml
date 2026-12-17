@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] · История</title>
+    <link rel="stylesheet" href="/style.css" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    @await RenderSectionAsync("Network", required: false)
+    <header>
+        <div class="wrap row">
+            <div class="row"><strong>Тренажёр ОГЭ по истории</strong><span>@ViewData["Subtitle"]</span></div>
+            @await RenderSectionAsync("Actions", required: false)
+        </div>
+    </header>
+    <main class="wrap">@RenderBody()</main>
+</body>
+</html>
