@@ -1,0 +1,16 @@
+{
+  "profiles": {
+    "Кабинет учителя": {
+      "commandName": "Project",
+      "commandLineArgs": "--teacher",
+      "launchBrowser": false,
+      "dotnetRunMessages": true
+    },
+    "Локальная проверка": {
+      "commandName": "Project",
+      "applicationUrl": "http://127.0.0.1:5187",
+      "launchBrowser": true,
+      "launchUrl": "teacher.html"
+    }
+  }
+}
