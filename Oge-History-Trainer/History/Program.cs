@@ -11,6 +11,11 @@ var generator = new TestGenerator("bank.json");
 Console.WriteLine($"Возможных вариантов: {generator.Count}");
 if (args.Contains("--validate"))
     return;
+if (args.Contains("--check"))
+{
+    Checks.Run();
+    return;
+}
 
 var journal = new Lesson(generator, "results");
 builder.Services.AddSingleton(journal);

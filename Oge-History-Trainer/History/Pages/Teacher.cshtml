@@ -1,0 +1,77 @@
+@page "/teacher.html"
+@model TeacherModel
+@{
+    ViewData["Title"] = "Сводка для учителя";
+    ViewData["Subtitle"] = "Кабинет учителя";
+}
+@section Head {
+    @if (!Model.Confirm && !Model.Stopped) { <meta http-equiv="refresh" content="4" /> }
+}
+@section Network {
+    @if (!Model.Stopped && !Model.Confirm)
+    {
+        <div class="network"><div class="wrap row">
+            <div>Адрес для учеников
+                @foreach (var link in Classroom.Links) { <strong>@link</strong> }
+                @if (Classroom.Links.Length == 0) { <strong>@Request.Scheme://@Request.Host</strong> }
+                <small>@(Classroom.Links.Length == 0 && Request.Host.Host == "127.0.0.1" ? "Для класса запустите программу с ключом --teacher." : "Ученики открывают адрес школьной сети в браузере.")</small>
+            </div>
+            <a href="/" target="_blank">Экран ученика ↗</a>
+            <a class="button outline" href="/teacher.html?confirm=true">Остановить сервер</a>
+        </div></div>
+    }
+}
+@if (Model.Stopped)
+{
+    <h1>Сервер остановлен</h1><p>Сданные работы сохранены. Можно закрыть вкладку.</p>
+}
+else if (Model.Confirm)
+{
+    <section class="card narrow">
+        <h1>Остановить сервер?</h1>
+        <p>Несданные работы будут потеряны. Сданные останутся в папке results.</p>
+        <form method="post" asp-page-handler="Stop" class="row">
+            <a href="/teacher.html">Вернуться</a><button>Остановить сервер</button>
+        </form>
+    </section>
+}
+else
+{
+    <div class="row">
+        <h1>Сводка класса</h1><a class="button" asp-page-handler="Excel">Сохранить в Excel</a>
+    </div>
+    <p>Обновление каждые 4 секунды. Здесь показана последняя попытка с каждого места. Excel включает все сохранённые работы.</p>
+    <div class="stats">
+        <div>Завершили<strong>@Model.Done из @Model.Places</strong></div>
+        <div>Не сдали<strong>@(Model.Seats.Count - Model.Done)</strong></div>
+        <div>Не начали<strong>@(Model.Places - Model.Seats.Count)</strong></div>
+        <div>Средний результат<strong>@Model.Average из 17</strong></div>
+    </div>
+    <h2>Ученики</h2>
+    <div class="table"><table>
+        <thead><tr><th>Место</th><th>Ученик</th><th>Состояние</th><th>Верно</th><th>Время</th></tr></thead>
+        <tbody>
+        @for (int i = 1; i <= Model.Places; i++)
+        {
+            Model.Seats.TryGetValue(i, out var work);
+            var result = work?.Completed;
+            <tr>
+                <td>@i</td><td>@(work == null ? "—" : work.Student.Name + ", " + work.Student.Class)</td>
+                <td class="@(result != null ? "ok" : "")">@(work == null ? "Не начал" : result != null ? "Завершил" : $"Сохранено {work.Filled} из 17")</td>
+                <td>@(result == null ? "—" : $"{result.Score} из 17")</td>
+                <td>@(work == null ? "—" : $"{work.Seconds / 60}:{work.Seconds % 60:00}")</td>
+            </tr>
+        }
+        </tbody>
+    </table></div>
+    <h2>Решаемость заданий</h2>
+    <p>Число верных ответов. Красным отмечены задания, с которыми справилась меньше половины сдавших.</p>
+    <section class="card chart">
+        @for (int i = 0; i < 17; i++)
+        {
+            int value = Model.Correct[i];
+            int height = 130 * value / Math.Max(1, Model.Done);
+            <div>@value<i class="@(2 * value < Model.Done ? "low" : "")" style="height:@(height)px"></i>@(i+1)</div>
+        }
+    </section>
+}
