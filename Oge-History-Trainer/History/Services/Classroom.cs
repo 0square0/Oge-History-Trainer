@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 
-// Сетевые настройки и управление сервером со страницы учителя.
+
 namespace History.Services;
 
 public static class Classroom
@@ -79,7 +79,7 @@ public static class Classroom
             foreach (var address in links.Prepend(Home))
                 app.Urls.Add(address);
 
-            // Браузер открывается после того, как сервер начал принимать запросы.
+           
             app.Lifetime.ApplicationStarted.Register(() =>
             {
                 Console.WriteLine("Сервер запущен. Оставьте это окно открытым до конца урока.");
