@@ -49,7 +49,7 @@ else
     </div>
     <h2>Ученики</h2>
     <div class="table"><table>
-        <thead><tr><th>Место</th><th>Ученик</th><th>Состояние</th><th>Верно</th><th>Время</th></tr></thead>
+        <thead><tr><th>Место</th><th>Ученик</th><th>Состояние</th><th>Верно</th><th>Время</th><th>Ответы</th></tr></thead>
         <tbody>
         @for (int i = 1; i <= Model.Places; i++)
         {
@@ -60,6 +60,13 @@ else
                 <td class="@(result != null ? "ok" : "")">@(work == null ? "Не начал" : result != null ? "Завершил" : $"Сохранено {work.Filled} из 17")</td>
                 <td>@(result == null ? "—" : $"{result.Score} из 17")</td>
                 <td>@(work == null ? "—" : $"{work.Seconds / 60}:{work.Seconds % 60:00}")</td>
+                <td>
+                    @if (result != null)
+                    {
+                        <a asp-page="/Result" asp-page-handler="Review"
+                           asp-route-seat="@i" asp-route-time="@result.Time.Ticks">Разбор</a>
+                    }
+                </td>
             </tr>
         }
         </tbody>

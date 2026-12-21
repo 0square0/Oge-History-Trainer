@@ -2,6 +2,9 @@
 @model ResultModel
 @{
     var work = Model.Work;
+    string? ReviewUrl(bool errors) => Model.TeacherView
+        ? Url.Page("/Result", "Review", new { seat = work.Student.Pc, time = work.Time.Ticks, errors })
+        : Url.Page("/Result", new { errors });
     ViewData["Title"] = "Результат";
     ViewData["Subtitle"] = $"{work.Student.Name}, {work.Student.Class} · Место {work.Student.Pc}";
 }
@@ -19,13 +22,13 @@
 <div class="row controls">
     <h2>Разбор ответов</h2>
     <div class="row">
-        <a class="button @(Model.Errors ? "outline" : "")" href="/result.html">Все задания</a>
-        <a class="button @(Model.Errors ? "" : "outline")" href="/result.html?errors=true">Только ошибки (@(17-work.Score))</a>
+        <a class="button @(Model.Errors ? "outline" : "")" href="@ReviewUrl(false)">Все задания</a>
+        <a class="button @(Model.Errors ? "" : "outline")" href="@ReviewUrl(true)">Только ошибки (@(17-work.Score))</a>
     </div>
 </div>
 <div class="table">
     <table>
-        <thead><tr><th>№</th><th>Задание</th><th>Ваш ответ</th><th>Верный ответ</th><th>Итог</th></tr></thead>
+        <thead><tr><th>№</th><th>Задание</th><th>@(Model.TeacherView ? "Ответ ученика" : "Ваш ответ")</th><th>Верный ответ</th><th>Итог</th></tr></thead>
         <tbody>
         @for (int i = 0; i < 17; i++)
         {
@@ -47,4 +50,11 @@
     </table>
     @if (Model.Errors && work.Score == 17) { <p>Ошибок нет.</p> }
 </div>
-<div class="row controls"><a class="button" href="/">Решить новый вариант</a><small>Результат уже передан учителю</small></div>
+@if (Model.TeacherView)
+{
+    <a class="button" asp-page="/Teacher">Вернуться к сводке класса</a>
+}
+else
+{
+    <div class="row controls"><a class="button" href="/">Решить новый вариант</a><small>Результат уже передан учителю</small></div>
+}
