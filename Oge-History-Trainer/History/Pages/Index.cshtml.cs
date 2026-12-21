@@ -28,7 +28,7 @@ public class IndexModel : StudentPage
         const string pattern = @"\A[A-Za-zА-Яа-яЁё]+(?:(?: +|-)[A-Za-zА-Яа-яЁё]+)*\z";
         if (string.IsNullOrEmpty(name) || name.Length > 80 || !Regex.IsMatch(name, pattern))
         {
-            Error = "Введите до 80 символов. Используйте русские или латинские буквы, пробелы и дефисы между словами. Например, Иванова-Сидорова Анна.";
+            Error = "Введите до 80 символов. Используйте русские или латинские буквы, пробелы и дефисы между словами. Например, Иванова Анна.";
             return Page();
         }
         if (grade is not ("9А" or "9Б" or "9В"))
