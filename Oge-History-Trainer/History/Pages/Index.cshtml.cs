@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using History.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -22,19 +23,22 @@ public class IndexModel : StudentPage
     {
         if (lesson.Read(Key) is { Completed: null })
             return RedirectToPage("/Test");
-        if (
-            string.IsNullOrWhiteSpace(name)
-            || name.Length > 80
-            || name.Any(char.IsControl)
-            || grade is not ("9А" or "9Б" or "9В")
-        )
+        name = name?.Trim(' ');
+        // Пробелы и одиночные дефисы допустимы только между частями имени.
+        const string pattern = @"\A[A-Za-zА-Яа-яЁё]+(?:(?: +|-)[A-Za-zА-Яа-яЁё]+)*\z";
+        if (string.IsNullOrEmpty(name) || name.Length > 80 || !Regex.IsMatch(name, pattern))
         {
-            Error = "Укажите фамилию, имя и класс.";
+            Error = "Введите до 80 символов. Используйте русские или латинские буквы, пробелы и дефисы между словами. Например, Иванова Анна-Мария.";
+            return Page();
+        }
+        if (grade is not ("9А" or "9Б" or "9В"))
+        {
+            Error = "Выберите класс.";
             return Page();
         }
         string device = Request.Cookies["device"] ?? Guid.NewGuid().ToString();
         SetCookie("device", device);
-        SetCookie("work", lesson.Start(device, name.Trim(), grade));
+        SetCookie("work", lesson.Start(device, name, grade));
         return RedirectToPage("/Test");
     }
 }
