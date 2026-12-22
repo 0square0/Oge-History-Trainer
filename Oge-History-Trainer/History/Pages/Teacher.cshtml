@@ -40,7 +40,7 @@ else
     <div class="row">
         <h1>Сводка класса</h1><a class="button" asp-page-handler="Excel">Сохранить в Excel</a>
     </div>
-    <p>Обновление каждые 4 секунды. Здесь показана последняя попытка с каждого места. Excel включает все сохранённые работы.</p>
+    <p>Обновление каждые 4 секунды. Здесь показана последняя попытка с каждого места. В Excel попадают все работы, завершённые с момента запуска сервера. Скачайте отчёт до остановки сервера.</p>
     <div class="stats">
         <div>Завершили<strong>@Model.Done из @Model.Places</strong></div>
         <div>Не сдали<strong>@(Model.Seats.Count - Model.Done)</strong></div>

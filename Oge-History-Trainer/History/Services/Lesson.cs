@@ -10,7 +10,7 @@ public class Lesson
     private readonly string folder;
     private readonly Dictionary<string, Attempt> attempts = new();
     private readonly Dictionary<string, int> seats = new();
-    private readonly List<TestResult> history = new();
+    private readonly List<TestResult> sessionResults = new();
 
     // Запросы приходят параллельно. Изменяем общие коллекции по очереди.
     private readonly object gate = new();
@@ -19,13 +19,8 @@ public class Lesson
     {
         this.generator = generator;
         this.folder = folder;
+        // Прошлые работы остаются на диске. В Excel попадают только работы этого запуска.
         Directory.CreateDirectory(folder);
-        foreach (string file in Directory.GetFiles(folder, "*.json").Order())
-        {
-            var result = JsonSerializer.Deserialize<TestResult>(File.ReadAllText(file));
-            if (result != null)
-                history.Add(result);
-        }
     }
 
     public string Start(string device, string name, string grade)
@@ -76,7 +71,7 @@ public class Lesson
             string path = Path.Combine(folder, $"{DateTime.UtcNow.Ticks}-{Guid.NewGuid():N}.json");
             File.WriteAllText(path + ".tmp", JsonSerializer.Serialize(result));
             File.Move(path + ".tmp", path);
-            history.Add(result);
+            sessionResults.Add(result);
             work.Completed = result;
             return true;
         }
@@ -103,6 +98,6 @@ public class Lesson
     public byte[] Export()
     {
         lock (gate)
-            return ExcelExporter.Write(history);
+            return ExcelExporter.Write(sessionResults);
     }
 }
