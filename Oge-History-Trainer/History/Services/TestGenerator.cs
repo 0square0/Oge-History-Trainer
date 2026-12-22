@@ -1,3 +1,4 @@
+using System.Numerics;
 using System.Text.Json;
 using History.Models;
 
@@ -9,7 +10,7 @@ public class TestGenerator
     private readonly Dictionary<int, List<Question[]>> groups = new();
     private readonly Dictionary<int, Queue<int>> queues = new();
     private readonly HashSet<string> issued = new();
-    public long Count { get; private set; } = 1;
+    public BigInteger Count { get; private set; } = 1;
 
     public TestGenerator(string file)
     {
@@ -117,9 +118,9 @@ public class TestGenerator
         // Если совпал весь вариант, берём первый ещё не выданный вариант.
         if (issued.Add(string.Join("|", selected)))
             return variant;
-        for (long code = 0; code < Count; code++)
+        for (BigInteger code = 0; code < Count; code++)
         {
-            long rest = code;
+            BigInteger rest = code;
             selected.Clear();
             foreach (int first in queues.Keys)
             {
