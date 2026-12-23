@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.Net;
 using System.Net.NetworkInformation;
 
@@ -9,10 +9,23 @@ public static class Classroom
 {
     public static string[] Links { get; private set; } = [];
 
-    // Пытаемся занять первый свободный порт, начиная с 5197.
+    const int PreferredPort = 80;
+
+    // Сначала порт кабинета, затем остальные низкие порты и прежний диапазон.
+    static IEnumerable<int> CandidatePorts()
+    {
+        yield return PreferredPort;
+        for (int port = 50; port <= 100; port++)
+            if (port != PreferredPort)
+                yield return port;
+
+        for (int port = 5197; port <= 5246; port++)
+            yield return port;
+    }
+
     static int FindPort(List<IPAddress> addresses)
     {
-        for (int port = 5197; port <= 5246; port++)
+        foreach (int port in CandidatePorts())
         {
             bool free = true;
             foreach (var address in addresses)
@@ -31,7 +44,7 @@ public static class Classroom
             if (free)
                 return port;
         }
-        throw new IOException("Нет свободного порта в диапазоне 5197–5246.");
+        throw new IOException("Нет доступного порта в диапазонах 50–100 и 5197–5246.");
     }
 
     public static bool Private(IPAddress address)
@@ -72,6 +85,11 @@ public static class Classroom
                 Console.WriteLine("Не удалось определить все адреса сети.");
             }
             int port = FindPort(addresses);
+            if (port != PreferredPort)
+                Console.WriteLine(
+                    $"Порт {PreferredPort} недоступен. Выбран порт {port}. "
+                    + "Проверьте подключение с компьютера ученика."
+                );
             string Home = $"http://127.0.0.1:{port}";
             links = addresses.Skip(1).Select(ip => $"http://{ip}:{port}").ToArray();
             Links = links;
