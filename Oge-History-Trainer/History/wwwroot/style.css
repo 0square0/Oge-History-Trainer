@@ -382,3 +382,6 @@ th {
         gap: 10px;
     }
 }
+
+.partial { color: #825000; }
+.chip.partial { background: #ffeaab; color: #694000; }

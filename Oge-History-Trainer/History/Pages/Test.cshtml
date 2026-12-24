@@ -30,7 +30,7 @@
         <button class="outline" name="target" value="18">Завершить и проверить</button>
     </aside>
     <section class="card">
-        <div class="row"><h2>Задание @n</h2><small>Краткий ответ</small></div>
+        <div class="row"><h2>Задание @n</h2><small>Максимум баллов — @AnswerChecker.Maximum(n)</small></div>
         @if (question.Material != null) { <p class="material">@question.Material</p> }
         @if (question.Image != null)
         {

@@ -68,7 +68,7 @@ static class ExcelExporter
             var summary = new Sheet("История", [22, 34, 14, 17, .. Enumerable.Repeat(16, 17), 20]);
             var answers = new Sheet("Ответы учеников", 12, 22, 32, 12, 10, 64, 24, 28, 18, 21);
             var tasks = new Sheet("Задания", 24, 112);
-            summary.Add(["Время", "Ученик", "Класс", "Верно из 17", .. Enumerable.Range(1, 17).Select(i => "№ " + i), "Разбор"]);
+            summary.Add(["Время", "Ученик", "Класс", $"Баллы из {AnswerChecker.Total}", .. Enumerable.Range(1, 17).Select(i => "№ " + i), "Разбор"]);
             answers.Add("Работа", "Время", "Ученик", "Класс", "№", "Вопрос", "Ответ ученика", "Верные ответы", "Результат", "Задание");
             tasks.Add("Задание", "Условие и материалы");
             var drawing = new XElement(D + "wsDr");
@@ -136,7 +136,7 @@ static class ExcelExporter
             {
                 string time = r.Time.ToString("dd.MM.yyyy HH:mm");
                 summary.Add([time,r.Student.Name,r.Student.Class,r.Score,
-                    ..r.Answers.Select((a,i)=>(r.Correct[i]?"+ ":"− ")+a),"Посмотреть"]);
+                    ..r.Answers.Select((a,i)=>r.Mark(i)+" "+a),"Посмотреть"]);
                 summary.Link('V', answers, answers.Count + 1);
                 summary.Style('V', 5);
                 for (int i = 0; i < r.Questions.Length; i++)
@@ -145,12 +145,12 @@ static class ExcelExporter
                     string correct = string.Join(" / ", q.Answers);
                     int row = TaskRow(q, correct);
                     bool blank = string.IsNullOrWhiteSpace(r.Answers[i]);
-                    int style = blank ? 4 : r.Correct[i] ? 2 : 3;
+                    int style = blank || (r.Points[i] > 0 && !r.Correct[i]) ? 4 : r.Correct[i] ? 2 : 3;
                     char col = (char)('E' + i);
                     summary.Style(col, style);
                     summary.Link(col, answers, answers.Count + 1);
                     answers.Add(summary.Count - 1, time, r.Student.Name, r.Student.Class, q.Number,
-                        q.Text, r.Answers[i], correct, blank ? "Пропуск" : r.Correct[i] ? "Верно" : "Ошибка", "Открыть");
+                        q.Text, r.Answers[i], correct, r.Mark(i) + (blank ? " Пропуск" : r.Correct[i] ? " Верно" : r.Points[i] > 0 ? " Частично" : " Ошибка"), "Открыть");
                     answers.Style('I', style);
                     answers.Style('J', 5);
                     answers.Link('J', tasks, row);

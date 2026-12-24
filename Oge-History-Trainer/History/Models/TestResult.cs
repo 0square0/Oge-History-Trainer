@@ -1,14 +1,19 @@
+using History.Services;
+
 namespace History.Models;
 
-// Структура совместима с журналом предыдущей консольной версии.
 public record TestResult(
     DateTime Time,
     Student Student,
     Question[] Questions,
     string[] Answers,
-    bool[] Correct,
+    int[] Points,
     int Seconds
 )
 {
-    public int Score => Correct.Count(ok => ok);
+    public int Score => Points.Sum();
+    public bool[] Correct { get; } = Points.Select((p, i) =>
+        p == AnswerChecker.Maximum(Questions[i].Number)).ToArray();
+    public int Incomplete => Correct.Count(ok => !ok);
+    public string Mark(int i) => $"{Points[i]}/{AnswerChecker.Maximum(Questions[i].Number)}";
 }

@@ -20,15 +20,16 @@
                     <small>Русские или латинские буквы. Между словами можно ставить пробел или дефис.</small>
                 </label>
                 <label>Класс
-                    <input name="grade" list="grades" pattern=" *(?:[1-9]|1[01])(?:[ \-]?[А-Да-д])? *" title="Номер от 1 до 11, затем при необходимости русская буква от А до Д" maxlength="12" placeholder="Например, 9Г" autocomplete="off" required />
+                    <input name="grade" list="grades" pattern=" *(?:[1-9]|1[01])(?:[ \-]?[А-Еа-е])? *" title="Номер от 1 до 11, затем при необходимости русская буква от А до Е" maxlength="12" placeholder="Например, 9Г" autocomplete="off" required />
                     <datalist id="grades">
                         <option value="9А"></option>
                         <option value="9Б"></option>
                         <option value="9В"></option>
                         <option value="9Г"></option>
                         <option value="9Д"></option>
+                        <option value="9Е"></option>
                     </datalist>
-                    <small>Выберите класс из списка или введите свой, например 10А. Допустимые буквы — А, Б, В, Г, Д.</small>
+                    <small>Выберите класс из списка или введите свой, например 10А. Допустимые буквы — А, Б, В, Г, Д, Е.</small>
                 </label>
                 <button>Получить вариант</button>
                 <small>У каждого ученика свой набор заданий</small>
@@ -44,6 +45,6 @@
             <div class="sample">@foreach (char c in example.Item2.PadRight(12)) { <b>@c</b> }</div>
         }
         <p>Переходите по номерам заданий. Ответ сохранится при переходе или по кнопке «Сохранить».</p>
-        <p>После сдачи вы увидите баллы и правильные ответы.</p>
+        <p>За задания № 1, 4, 7 и 13 можно получить до 2 баллов, за остальные — по 1. Всего — @AnswerChecker.Total. После сдачи вы увидите разбор.</p>
     </section>
 </div>

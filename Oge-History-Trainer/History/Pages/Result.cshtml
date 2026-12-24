@@ -10,12 +10,12 @@
 }
 <section class="card">
     <h1>Работа проверена</h1>
-    <div><strong class="score">@work.Score</strong> из 17 заданий верно</div>
-    <p>Время работы — @(work.Seconds / 60) мин @(work.Seconds % 60) с. Ошибок и пропусков — @(17-work.Score).</p>
+    <div><strong class="score">@work.Score</strong> из @AnswerChecker.Total возможных баллов</div>
+    <p>Время работы — @(work.Seconds / 60) мин @(work.Seconds % 60) с. Заданий без полного балла — @(work.Incomplete).</p>
     <div class="row">
         @for (int i = 0; i < 17; i++)
         {
-            <b class="chip @(work.Correct[i] ? "ok" : "bad")">@(i+1)</b>
+            <b class="chip @(work.Correct[i] ? "ok" : work.Points[i] > 0 ? "partial" : "bad")">@(i+1)</b>
         }
     </div>
 </section>
@@ -23,7 +23,7 @@
     <h2>Разбор ответов</h2>
     <div class="row">
         <a class="button @(Model.Errors ? "outline" : "")" href="@ReviewUrl(false)">Все задания</a>
-        <a class="button @(Model.Errors ? "" : "outline")" href="@ReviewUrl(true)">Только ошибки (@(17-work.Score))</a>
+        <a class="button @(Model.Errors ? "" : "outline")" href="@ReviewUrl(true)">Ошибки и частичные ответы (@(work.Incomplete))</a>
     </div>
 </div>
 <div class="table">
@@ -43,12 +43,12 @@
                 </details></td>
                 <td>@(work.Answers[i] == "" ? "Нет ответа" : work.Answers[i])</td>
                 <td>@string.Join(" / ", q.Answers)</td>
-                <td class="@(work.Correct[i] ? "ok" : "bad")">@(work.Correct[i] ? "1 балл" : "0 баллов")</td>
+                <td class="@(work.Correct[i] ? "ok" : work.Points[i] > 0 ? "partial" : "bad")">@work.Mark(i)</td>
             </tr>
         }
         </tbody>
     </table>
-    @if (Model.Errors && work.Score == 17) { <p>Ошибок нет.</p> }
+    @if (Model.Errors && work.Incomplete == 0) { <p>Ошибок нет.</p> }
 </div>
 @if (Model.TeacherView)
 {

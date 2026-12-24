@@ -45,11 +45,11 @@ else
         <div>Завершили<strong>@Model.Done из @Model.Places</strong></div>
         <div>Не сдали<strong>@(Model.Seats.Count - Model.Done)</strong></div>
         <div>Не начали<strong>@(Model.Places - Model.Seats.Count)</strong></div>
-        <div>Средний результат<strong>@Model.Average из 17</strong></div>
+        <div>Средний результат<strong>@Model.Average из @AnswerChecker.Total</strong></div>
     </div>
     <h2>Ученики</h2>
     <div class="table"><table>
-        <thead><tr><th>Место</th><th>Ученик</th><th>Состояние</th><th>Верно</th><th>Время</th><th>Ответы</th></tr></thead>
+        <thead><tr><th>Место</th><th>Ученик</th><th>Состояние</th><th>Баллы</th><th>Время</th><th>Ответы</th></tr></thead>
         <tbody>
         @for (int i = 1; i <= Model.Places; i++)
         {
@@ -58,7 +58,7 @@ else
             <tr>
                 <td>@i</td><td>@(work == null ? "—" : work.Student.Name + ", " + work.Student.Class)</td>
                 <td class="@(result != null ? "ok" : "")">@(work == null ? "Не начал" : result != null ? "Завершил" : $"Сохранено {work.Filled} из 17")</td>
-                <td>@(result == null ? "—" : $"{result.Score} из 17")</td>
+                <td>@(result == null ? "—" : $"{result.Score} из {AnswerChecker.Total}")</td>
                 <td>@(work == null ? "—" : $"{work.Seconds / 60}:{work.Seconds % 60:00}")</td>
                 <td>
                     @if (result != null)
@@ -72,7 +72,7 @@ else
         </tbody>
     </table></div>
     <h2>Решаемость заданий</h2>
-    <p>Число верных ответов. Красным отмечены задания, с которыми справилась меньше половины сдавших.</p>
+    <p>Число работ с полным баллом за каждое задание. Красным отмечены задания, с которыми справилась меньше половины сдавших.</p>
     <section class="card chart">
         @for (int i = 0; i < 17; i++)
         {

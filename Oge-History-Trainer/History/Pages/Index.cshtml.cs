@@ -33,9 +33,9 @@ public class IndexModel : StudentPage
         }
         grade = grade?.Trim().ToUpperInvariant();
         if (string.IsNullOrEmpty(grade) || grade.Length > 12 ||
-            !Regex.IsMatch(grade, @"\A(?:[1-9]|1[01])(?:[ -]?[А-Д])?\z"))
+            !Regex.IsMatch(grade, @"\A(?:[1-9]|1[01])(?:[ -]?[А-Е])?\z"))
         {
-            Error = "Введите номер класса от 1 до 11 и при необходимости букву от А до Д, например 9Б.";
+            Error = "Введите номер класса от 1 до 11 и при необходимости букву от А до Е, например 9Б.";
             return Page();
         }
         grade = grade.Replace(" ", "").Replace("-", "");
