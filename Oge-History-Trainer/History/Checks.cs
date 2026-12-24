@@ -31,7 +31,7 @@ static class Checks
                 {
                     if (!seen.Add(q.Topic!))
                         throw new Exception("Повтор " + q.Topic);
-                    if (q.Image != null && !File.Exists($"wwwroot/img/{q.Image}.png"))
+                    if (q.Image != null && !File.Exists($"wwwroot/img/{q.Image}.webp"))
                         throw new Exception("Нет изображения " + q.Image);
                     if (pc == 1 && q.Number == 4)
                         lesson.Save(key, 4, q.Answers[0][..1]);

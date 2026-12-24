@@ -102,14 +102,16 @@ static class ExcelExporter
                 Paragraph("Вопрос", q.Text);
                 if (!string.IsNullOrWhiteSpace(q.Image))
                 {
-                    var path = Path.Combine("wwwroot", "img", q.Image + ".png");
+                    var path = Path.Combine("wwwroot", "img", q.Image + ".webp");
                     if (q.Image.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || !File.Exists(path))
                         tasks.Add("Иллюстрация", "Файл изображения отсутствует: " + q.Image);
                     else
                     {
                         if (!media.TryGetValue(q.Image, out var item))
                         {
-                            var bytes = File.ReadAllBytes(path);
+                            using var bitmap = SkiaSharp.SKBitmap.Decode(path);
+                            using var png = bitmap.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
+                            var bytes = png.ToArray();
                             int id = media.Count + 1;
                             item = (id, BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(16)),
                                 BinaryPrimitives.ReadInt32BigEndian(bytes.AsSpan(20)));

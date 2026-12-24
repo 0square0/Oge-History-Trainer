@@ -10,9 +10,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
     <Content Update="bank.json" CopyToPublishDirectory="PreserveNewest" />
     <Content Update="results/**/*" CopyToPublishDirectory="Never" CopyToOutputDirectory="Never" />
   </ItemGroup>
+
+<Target Name="BundleTrainerAssets" Condition="'$(PublishSingleFile)' == 'true'" BeforeTargets="_ComputeFilesToBundle">
+<ItemGroup>
+<ResolvedFileToPublish Update="@(ResolvedFileToPublish)" ExcludeFromSingleFile="false" />
+<TrainerFile Include="wwwroot\**\*" />
+<ResolvedFileToPublish Include="@(TrainerFile)" RelativePath="%(TrainerFile.Identity)" CopyToPublishDirectory="PreserveNewest" ExcludeFromSingleFile="false" />
+</ItemGroup>
+</Target>
+
 </Project>

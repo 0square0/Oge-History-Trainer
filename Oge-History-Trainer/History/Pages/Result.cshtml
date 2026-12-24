@@ -38,7 +38,7 @@
                 <td>@(i+1)</td>
                 <td><details><summary>@q.Topic</summary>
                     <p class="prompt">@q.Material</p>
-                    @if (q.Image != null) { <a target="_blank" href="/img/@(q.Image).png">Открыть изображение</a> }
+                    @if (q.Image != null) { <a target="_blank" href="/img/@(q.Image).webp">Открыть изображение</a> }
                     <p class="prompt">@q.Text</p>
                 </details></td>
                 <td>@(work.Answers[i] == "" ? "Нет ответа" : work.Answers[i])</td>

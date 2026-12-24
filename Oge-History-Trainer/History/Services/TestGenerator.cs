@@ -41,7 +41,7 @@ public class TestGenerator
                     || AnswerChecker.Normalize(answer).Length > 32
                 )
                     throw new InvalidDataException($"Некорректный ответ к {q.Topic}.");
-            if (q.Image != null && !File.Exists($"wwwroot/img/{q.Image}.png"))
+            if (q.Image != null && !File.Exists($"wwwroot/img/{q.Image}.webp"))
                 throw new InvalidDataException($"Не найдено изображение к {q.Topic}.");
 
             // Отдельный вопрос тоже считаем комплектом, состоящим из одного элемента.
