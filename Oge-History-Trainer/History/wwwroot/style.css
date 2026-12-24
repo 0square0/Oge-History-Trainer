@@ -148,7 +148,7 @@ button:hover,
 .intro > section:first-child {
     max-width: 475px;
 }
-.intro p {
+.intro p:not(.bad) {
     color: #3a4660;
     font-size: 17px;
 }

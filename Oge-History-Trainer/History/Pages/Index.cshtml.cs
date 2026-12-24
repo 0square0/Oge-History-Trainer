@@ -31,11 +31,14 @@ public class IndexModel : StudentPage
             Error = "Введите до 80 символов. Используйте русские или латинские буквы, пробелы и дефисы между словами. Например, Иванова Анна.";
             return Page();
         }
-        if (grade is not ("9А" or "9Б" or "9В"))
+        grade = grade?.Trim().ToUpperInvariant();
+        if (string.IsNullOrEmpty(grade) || grade.Length > 12 ||
+            !Regex.IsMatch(grade, @"\A(?:[1-9]|1[01])(?:[ -]?[А-Д])?\z"))
         {
-            Error = "Выберите класс.";
+            Error = "Введите номер класса от 1 до 11 и при необходимости букву от А до Д, например 9Б.";
             return Page();
         }
+        grade = grade.Replace(" ", "").Replace("-", "");
         string device = Request.Cookies["device"] ?? Guid.NewGuid().ToString();
         SetCookie("device", device);
         SetCookie("work", lesson.Start(device, name, grade));

@@ -19,7 +19,17 @@
                 <label>Фамилия и имя<input name="name" maxlength="80" autocomplete="off" placeholder="Иванова Анна" required />
                     <small>Русские или латинские буквы. Между словами можно ставить пробел или дефис.</small>
                 </label>
-                <label>Класс<select name="grade"><option>9А</option><option>9Б</option><option>9В</option></select></label>
+                <label>Класс
+                    <input name="grade" list="grades" pattern=" *(?:[1-9]|1[01])(?:[ \-]?[А-Да-д])? *" title="Номер от 1 до 11, затем при необходимости русская буква от А до Д" maxlength="12" placeholder="Например, 9Г" autocomplete="off" required />
+                    <datalist id="grades">
+                        <option value="9А"></option>
+                        <option value="9Б"></option>
+                        <option value="9В"></option>
+                        <option value="9Г"></option>
+                        <option value="9Д"></option>
+                    </datalist>
+                    <small>Выберите класс из списка или введите свой, например 10А. Допустимые буквы — А, Б, В, Г, Д.</small>
+                </label>
                 <button>Получить вариант</button>
                 <small>У каждого ученика свой набор заданий</small>
             </form>
